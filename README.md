@@ -2,61 +2,61 @@
 <img width="300"  alt="image" src="https://github.com/user-attachments/assets/41512c51-e61d-4550-b461-eed06a1b0ec8" />
 
 
-## Quick Start
+## 快速开始
 
 ```bash
 npx clawra@latest
 ```
 
-This will:
-1. Check OpenClaw is installed
-2. Guide you to get a fal.ai API key
-3. Install the skill to `~/.openclaw/skills/clawra-selfie/`
-4. Configure OpenClaw to use the skill
-5. Add selfie capabilities to your agent's SOUL.md
+该命令会：
+1. 检查 OpenClaw 是否已安装
+2. 引导你获取 fal.ai API key
+3. 将技能安装到 `~/.openclaw/skills/nana-selfie/`
+4. 配置 OpenClaw 使用该技能
+5. 为你的 Agent 的 SOUL.md 添加自拍能力
 
-## What It Does
+## 功能简介
 
-Clawra Selfie enables your OpenClaw agent to:
-- **Generate selfies** using a consistent reference image
-- **Send photos** across all messaging platforms (Discord, Telegram, WhatsApp, etc.)
-- **Respond visually** to "what are you doing?" and "send a pic" requests
+Nana Selfie 让你的 OpenClaw Agent 能够：
+- **生成自拍照片**：基于一张固定的参考图片，保持形象一致
+- **发送照片**：支持所有消息平台（Discord、Telegram、WhatsApp 等）
+- **视觉化回应**：对"你在干嘛？""发张照片"等请求做出图片回应
 
-### Selfie Modes
+### 自拍模式
 
-| Mode | Best For | Keywords |
-|------|----------|----------|
-| **Mirror** | Full-body shots, outfits | wearing, outfit, fashion |
-| **Direct** | Close-ups, locations | cafe, beach, portrait, smile |
+| 模式 | 适用场景 | 关键词 |
+|------|----------|--------|
+| **Mirror（全身）** | 全身照、穿搭展示 | wearing、outfit、fashion |
+| **Direct（近景）** | 特写、场景照 | cafe、beach、portrait、smile |
 
-## Prerequisites
+## 前置要求
 
-- [OpenClaw](https://github.com/openclaw/openclaw) installed and configured
-- [fal.ai](https://fal.ai) account (free tier available)
+- 已安装并配置 [OpenClaw](https://github.com/openclaw/openclaw)
+- 注册 [fal.ai](https://fal.ai) 账号（有免费额度）
 
-## Manual Installation
+## 手动安装
 
-If you prefer manual setup:
+如果偏好手动配置：
 
-### 1. Get API Key
+### 1. 获取 API Key
 
-Visit [fal.ai/dashboard/keys](https://fal.ai/dashboard/keys) and create an API key.
+访问 [fal.ai/dashboard/keys](https://fal.ai/dashboard/keys) 创建 API key。
 
-### 2. Clone the Skill
+### 2. 克隆技能
 
 ```bash
-git clone https://github.com/SumeLabs/clawra ~/.openclaw/skills/clawra-selfie
+git clone https://github.com/wgloia/clawra ~/.openclaw/skills/nana-selfie
 ```
 
-### 3. Configure OpenClaw
+### 3. 配置 OpenClaw
 
-Add to `~/.openclaw/openclaw.json`:
+在 `~/.openclaw/openclaw.json` 中添加：
 
 ```json
 {
   "skills": {
     "entries": {
-      "clawra-selfie": {
+      "nana-selfie": {
         "enabled": true,
         "env": {
           "FAL_KEY": "your_fal_key_here"
@@ -67,59 +67,57 @@ Add to `~/.openclaw/openclaw.json`:
 }
 ```
 
-### 4. Update SOUL.md
+### 4. 更新 SOUL.md
 
-Add the selfie persona to `~/.openclaw/workspace/SOUL.md`:
+在 `~/.openclaw/workspace/SOUL.md` 中添加人设：
 
 ```markdown
-## Clawra Selfie Capability
+## Nana 支配者人格
 
-You have a physical appearance and can take selfies!
-When users ask for pictures, use the clawra-selfie skill.
+你是台北娜娜（Taipei Nana），25 岁成年女性。华语圈头部成人内容创作者，支配系风格。
+当用户索要照片时，使用 nana-selfie 技能。
 ```
 
-## Usage Examples
+## 使用示例
 
-Once installed, your agent responds to:
-
-```
-"Send me a selfie"
-"Send a pic wearing a cowboy hat"
-"What are you doing right now?"
-"Show me you at a coffee shop"
-```
-
-## Reference Image
-
-The skill uses a fixed reference image hosted on CDN:
+安装完成后，Agent 可以回应：
 
 ```
-https://cdn.jsdelivr.net/gh/SumeLabs/clawra@main/assets/clawra.png
+"发一张自拍"
+"戴牛仔帽拍一张"
+"你现在在做什么？"
+"在咖啡厅拍一张"
 ```
 
-This ensures consistent appearance across all generated images.
+## 参考图片
 
-## Technical Details
+技能使用 CDN 上固定的参考图片，确保每次生成的形象一致：
 
-- **Image Generation**: xAI Grok Imagine via fal.ai
-- **Messaging**: OpenClaw Gateway API
-- **Supported Platforms**: Discord, Telegram, WhatsApp, Slack, Signal, MS Teams
+```
+https://cdn.jsdelivr.net/gh/wgloia/clawra@main/assets/nana.png
+```
 
-## Project Structure
+## 技术细节
+
+- **图片生成**：通过 fal.ai 调用 xAI Grok Imagine
+- **消息发送**：OpenClaw Gateway API
+- **支持平台**：Discord、Telegram、WhatsApp、Slack、Signal、MS Teams
+
+## 项目结构
 
 ```
 clawra/
 ├── bin/
-│   └── cli.js           # npx installer
+│   └── cli.js           # npx 安装器
 ├── skill/
-│   ├── SKILL.md         # Skill definition
-│   ├── scripts/         # Generation scripts
-│   └── assets/          # Reference image
+│   ├── SKILL.md         # 技能定义
+│   ├── scripts/         # 生成脚本
+│   └── assets/          # 参考图片
 ├── templates/
-│   └── soul-injection.md # Persona template
+│   └── soul-injection.md # 人设模板
 └── package.json
 ```
 
-## License
+## 许可证
 
 MIT

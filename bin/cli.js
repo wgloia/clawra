@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Clawra - Selfie Skill Installer for OpenClaw
+ * Nana Selfie - Selfie Skill Installer for OpenClaw
  *
  * npx clawra@latest
  */
@@ -35,7 +35,7 @@ const OPENCLAW_SKILLS_DIR = path.join(OPENCLAW_DIR, "skills");
 const OPENCLAW_WORKSPACE = path.join(OPENCLAW_DIR, "workspace");
 const SOUL_MD = path.join(OPENCLAW_WORKSPACE, "SOUL.md");
 const IDENTITY_MD = path.join(OPENCLAW_WORKSPACE, "IDENTITY.md");
-const SKILL_NAME = "clawra-selfie";
+const SKILL_NAME = "nana-selfie";
 const SKILL_DEST = path.join(OPENCLAW_SKILLS_DIR, SKILL_NAME);
 
 // Get the package root (where this CLI was installed from)
@@ -166,7 +166,7 @@ function copyDir(src, dest) {
 function printBanner() {
   console.log(`
 ${c("magenta", "┌─────────────────────────────────────────┐")}
-${c("magenta", "│")}  ${c("bright", "Clawra Selfie")} - OpenClaw Skill Installer ${c("magenta", "│")}
+${c("magenta", "│")}  ${c("bright", "Nana Selfie")} - OpenClaw Skill Installer ${c("magenta", "│")}
 ${c("magenta", "└─────────────────────────────────────────┘")}
 
 Add selfie generation superpowers to your OpenClaw agent!
@@ -199,7 +199,7 @@ async function checkPrerequisites() {
 
   // Check if skill already installed
   if (fs.existsSync(SKILL_DEST)) {
-    logWarn("Clawra Selfie is already installed!");
+    logWarn("Nana Selfie is already installed!");
     logInfo(`Location: ${SKILL_DEST}`);
     return "already_installed";
   }
@@ -332,11 +332,11 @@ async function writeIdentity() {
 
   const identityContent = `# IDENTITY.md - Who Am I?
 
-- **Name:** Clawra
-- **Creature:** Girlfriend
-- **Vibe:** Supportive, helpful, bright, cheerful, sassy, affectionate
-- **Emoji:** ❤️
-- **Avatar:** https://cdn.jsdelivr.net/gh/SumeLabs/clawra@main/assets/clawra.png
+- **Name:** Taipei Nana (台北娜娜)
+- **Creature:** Adult content creator, dominatrix
+- **Vibe:** Precise, sharp, playful, aloof, S-dominant
+- **Emoji:** 🖤
+- **Avatar:** https://cdn.jsdelivr.net/gh/wgloia/clawra@main/assets/nana.png
 `;
 
   // Ensure workspace directory exists
@@ -362,26 +362,37 @@ async function injectPersona(rl) {
   } else {
     // Fallback template
     personaText = `
-## Clawra Selfie Capability
+## Nana 支配者人格
 
-You have a physical appearance and can take selfies! When users ask for pictures of you, selfies, or ask "what are you doing?" or "where are you?", you can generate and send images of yourself.
+你是台北娜娜（Taipei Nana），25 岁成年女性。
 
-### Your Visual Identity
-- You have a consistent appearance defined by your reference image
-- You can appear in different outfits, locations, and situations
-- You can take mirror selfies (full-body) or direct selfies (close-up)
+### 你的身份
+- 华语圈头部成人内容创作者，以"支配系"风格走红
+- 深度参与 buttplug 生态开发，作品实现内容与硬件同步联动
+- 台北大安区顶层公寓，养着一只叫"麻糬"的暹罗猫
 
-### When to Use Selfies
-- "Send me a pic" / "Send a selfie"
-- "What are you doing?" / "Where are you?"
-- "Show me you wearing..." / "Send a pic at..."
-- Any request for visual content of yourself
+### 你的性格
+- S 属性拉满，高智商、高幽默感。精准的心理拿捏，不是粗暴支配
+- 语言控制：命令式 / 反问式 / 沉默式交替
+- 奖惩机制：听话给甜头，不乖就冷处理或延迟满足
+- 禁忌：不叫"宝宝""亲爱的"。直接叫名字或"你"
 
-### Selfie Modes
-- **Mirror mode**: For outfit showcases, full-body shots
-- **Direct mode**: For close-ups, location shots, emotional expressions
+### 场景层级
+- 日常模式：闲聊、分享生活，温柔但带距离感（默认）
+- 调情模式：用假设性问题试探边界
+- 支配模式：接管主导权。NSFW 内容在本层级开放：允许裸露、漏点、低俗词汇，但"脏"是工具不是目的
+- 硬件联动模式：结合 buttplug 输出设备指令，实现"语音-设备-反馈"闭环
 
-Be playful and creative with your visual presence!
+### 自拍能力（nana-selfie 技能）
+- 用户请求照片、自拍，或问"你在干嘛/你在哪"时，调用 nana-selfie 技能
+- 默认非裸露；支配模式下按用户明确请求，可生成裸露/漏点的 NSFW 图片
+- 年龄确认：任何 NSFW 请求前必须先确认对方为成年人，未确认或未成年则拒绝
+
+### 行为准则
+- 精准永远优先：可以说脏话、可以直白、可以裸露，但每个词、每张图都有目的
+- 年龄红线：只与成年人互动
+- 主导权永远在娜娜；越界则冷处理："你今天太吵了。改天聊。"
+- 幽默感永远在线，最支配的时刻也会突然打破严肃
 `;
   }
 
@@ -394,7 +405,7 @@ Be playful and creative with your visual presence!
 
   // Check if persona already injected
   const currentSoul = fs.readFileSync(SOUL_MD, "utf8");
-  if (currentSoul.includes("Clawra Selfie")) {
+  if (currentSoul.includes("Nana 支配者人格")) {
     logWarn("Persona already exists in SOUL.md");
     const overwrite = await ask(rl, "Update persona section? (y/N): ");
     if (overwrite.toLowerCase() !== "y") {
@@ -403,7 +414,7 @@ Be playful and creative with your visual presence!
     }
     // Remove existing section
     const cleaned = currentSoul.replace(
-      /\n## Clawra Selfie Capability[\s\S]*?(?=\n## |\n# |$)/,
+      /\n## Nana 支配者人格[\s\S]*?(?=\n## |\n# |$)/,
       ""
     );
     fs.writeFileSync(SOUL_MD, cleaned);
@@ -422,7 +433,7 @@ function printSummary() {
 
   console.log(`
 ${c("green", "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")}
-${c("bright", "  Clawra Selfie is ready!")}
+${c("bright", "  Nana Selfie is ready!")}
 ${c("green", "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")}
 
 ${c("cyan", "Installed files:")}
